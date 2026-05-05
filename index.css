@@ -1,0 +1,72 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* HEADER */
+header {
+    background-color: #222;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.subtitulo {
+    font-size: 18px;
+    color: #ccc;
+}
+
+/* SECCIONES */
+section {
+    padding: 20px;
+    margin: 20px;
+    background: white;
+    border-radius: 8px;
+}
+
+h2 {
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* GALERIA */
+.galeria {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+/* CONTENEDOR DE IMAGEN */
+.galeria a {
+    position: relative;
+}
+
+/* IMAGENES */
+.galeria img {
+    width: 100%;
+    height: 200px;           /* tamaño uniforme */
+    object-fit: cover;       /* recorte sin deformar */
+    border-radius: 6px;
+    transition: transform 0.3s ease;
+}
+
+/* HOVER ZOOM */
+.galeria a:hover img {
+    transform: scale(2);     /* 🔥 zoom fuerte */
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 100;
+    height: auto;            /* se adapta mejor al agrandar */
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #222;
+    color: white;
+    margin-top: 20px;
+}
