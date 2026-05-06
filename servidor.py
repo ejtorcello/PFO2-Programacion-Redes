@@ -26,13 +26,19 @@ def init_db():
     #Registrar usuarios
 @app.route('/registro', methods=['POST'])
 def registro():
-   # datos = request.get_json()
-    #usuario = datos.get('usuario')
-    #password = datos.get('contrasenia')
-    usuario = request.form.get('usuario')
-    password = request.form.get('contrasenia')
+    web=True
+    if request.is_json:
+        web=False
+        datos = request.get_json()
+        usuario = datos.get('usuario')
+        password = datos.get('contrasenia')
+    else:
+     usuario = request.form.get('usuario')
+     password = request.form.get('contrasenia')
     if not usuario or not password:
-        #return jsonify({'error': 'Faltan datos'}), 400
+        if web==False:
+            return jsonify({'error': 'Faltan datos'}), 400
+       
         return """<script>
     alert("Datos incorrectos");
     window.location.href = "/admin";
@@ -48,12 +54,16 @@ def registro():
         cursor = conn.cursor()
         cursor.execute('INSERT INTO usuarios (usuario, password_hash) VALUES (?, ?)', (usuario, password_hash))
         conn.commit()
+        if web==False:
+            return jsonify({'mensaje': 'Usuario registrado con éxito'}), 201
         return  """<script>
     alert("El usuario se registró con éxito");
     window.location.href = "/admin";
 </script>
 """
     except sqlite3.IntegrityError:
+        if web==False:
+            return jsonify({'error': 'El usuario ya existe'}), 409
         return  """<script>
     alert("El usuario ya existe");
     window.location.href = "/admin";
@@ -64,18 +74,24 @@ def registro():
  #Inicio de sesion 
 @app.route('/login', methods=['POST'])
 def login():
-    #datos = request.get_json()
-    print("hola", flush=True)
-    #print(datos, flush=True)
-    #usuario = datos.get('usuario')
-    #password = datos.get('contrasenia')
-    usuario = request.form.get('usuario')
-    password = request.form.get('contrasenia')
-    print(usuario, password)
+    web=False
+    if request.is_json:
+       
+       datos = request.get_json()
+       print("hola", flush=True)
+       print(datos, flush=True)
+       usuario = datos.get('usuario')
+       password = datos.get('contrasenia')
+       if not usuario or not password:
+        return jsonify({'error': 'Faltan datos'}), 400
+    else:
+      web=True  
+      usuario = request.form.get('usuario')
+      password = request.form.get('contrasenia')
+      print(usuario, password)
     
 
-    if not usuario or not password:
-        return jsonify({'error': 'Faltan datos'}), 400
+    
 
     conn = sqlite3.connect(DB_NAME)
     cursor = conn.cursor()
@@ -84,7 +100,12 @@ def login():
     conn.close()
 
     if resultado and check_password_hash(resultado[0], password):
-        return redirect('/tareas')
+        if web==False: 
+            return jsonify({'mensaje': 'Login Exitoso'}), 200
+        else:
+            return redirect('/tareas')
+    if web==False:
+         return jsonify({'mensaje': 'Datos incorrectos'}), 401
     else:
          
         return """<script>

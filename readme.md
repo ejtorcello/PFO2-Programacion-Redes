@@ -1,4 +1,6 @@
 # Sistema de Gestión de Tareas (PFO 2)
+Alumno: Torcello Eduardo Jose
+Materia: Programacion en Redes
 
 Este proyecto es una API REST construida con Flask que permite el registro y autenticación de usuarios utilizando una base de datos SQLite con contraseñas hasheadas.
 
@@ -17,6 +19,7 @@ Este proyecto es una API REST construida con Flask que permite el registro y aut
 2. Instalar dependencias:
 
 pip install flask werkzeug
+pip install requests   
 
 --------------------------------------------------
 
@@ -165,3 +168,107 @@ Se utiliza únicamente para mostrar documentación del proyecto.
 - Base de datos SQLite OK  
 - Hash de contraseñas OK  
 - Interfaz de prueba OK  
+
+## Pruebas por consola
+Inicio: 
+Se ejecuta servidor.py ; cliente_prompt.py en terminales separados.
+Caso: Login con usuario inexistente
+Objetivo: Verificar que el sistema rechaza credenciales inválidas
+
+Entrada:
+usuario: pepe
+password: 123
+
+Acción:
+Se ejecuta opción 2 (login) en cliente_consola
+
+Resultado esperado:
+Status: 401
+Respuesta:  {'mensaje': 'Datos incorrectos'}
+
+Resultado obtenido:
+Status: 401
+Respuesta: {'mensaje': 'Datos incorrectos'}
+
+Estado: OK
+
+Caso: Registro de usuario nuevo
+Objetivo: Verificar alta de usuario
+
+Entrada:
+usuario: edu
+password: 123
+
+Acción:
+Opción 1 (registro)
+
+Resultado esperado:
+Status: 201
+Respuesta:  {'mensaje': 'Usuario registrado con éxito'}
+
+Estado: OK
+
+Caso: Registro de usuario existente
+Objetivo: Validar restricción UNIQUE
+
+Entrada:
+usuario: edu
+password: 123
+
+Acción:
+Registrar nuevamente
+
+Resultado esperado:
+Status: 409
+Respuesta: {'mensaje': 'El usuario ya existe'}
+
+Estado: OK
+
+Caso: Registro con password vacío
+Objetivo: Validar control de datos
+
+Entrada:
+usuario: juan
+password: (vacío)
+
+Resultado esperado:
+Status: 400
+Respuesta: {"Mensaje": "Faltan datos"}
+
+Estado: OK
+
+Caso: Login inválido (usuario no existe)
+
+Entrada:
+usuario: noexiste
+password: 123
+
+Resultado esperado:
+Status: 401
+Respuesta: {'mensaje': 'Datos incorrectos'}
+
+Estado: OK
+
+Caso: Login inválido (password incorrecta)
+
+Entrada:
+usuario: edu
+password: 999
+
+Resultado esperado:
+Status: 401
+Respuesta: {'mensaje': 'Datos incorrectos'}
+
+Estado: OK
+
+Caso: Login válido
+
+Entrada:
+usuario: edu
+password: 123
+
+Resultado esperado:
+Status: 200
+Respuesta: {'mensaje': 'Login Exitoso'}
+
+Estado: OK
